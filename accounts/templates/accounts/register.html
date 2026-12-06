@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+</head>
+<body>
+    <h1>Създай профил</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Регистрация</button>
+    </form>
+
+    <p>Вече имаш профил? <a href="{% url 'login' %}">Вход</a></p>
+</body>
+</html>

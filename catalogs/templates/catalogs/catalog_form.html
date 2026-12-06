@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Създай каталог</title>
+</head>
+<body>
+    <h1>Създай своя каталог</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Създай каталог</button>
+    </form>
+
+    <a href="{% url 'dashboard:home' %}">Назад към таблото</a>
+</body>
+</html>

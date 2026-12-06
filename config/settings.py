@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'catalogs',
     'products',
     'core',
+    'dashboard',
 ]
 
 MIDDLEWARE = [
@@ -120,3 +121,5 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = "accounts.User"
+LOGIN_REDIRECT_URL = "dashboard:home"
+LOGOUT_REDIRECT_URL = "home"

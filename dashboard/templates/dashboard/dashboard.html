@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Моето табло</title>
+</head>
+<body>
+    <h1>Моето табло</h1>
+
+    <p>Добре дошъл, {{ request.user.username }}!</p>
+
+    <h2>Моят каталог</h2>
+
+    <p>Тук ще управляваш своя продуктов каталог.</p>
+    {% if request.user.catalog %}
+    <p>Твоят каталог: {{ request.user.catalog.name }}</p>
+    <a href="/{{ request.user.catalog.slug }}/">Виж каталога</a>
+{% else %}
+    <a href="{% url 'catalogs:create' %}">Създай каталог</a>
+{% endif %}
+
+    <a href="/">Начало</a>
+    <a href="{% url 'logout' %}">Изход</a>
+</body>
+</html>

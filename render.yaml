@@ -1,0 +1,22 @@
+databases:
+  - name: site-builder-db
+    plan: free
+    databaseName: site_builder
+    user: site_builder
+
+services:
+  - type: web
+    name: site-builder
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: site-builder-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"

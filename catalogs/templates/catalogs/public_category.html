@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }} | {{ category.catalog.name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+    <a class="back-link" href="{% url 'public_catalog' slug=category.catalog.slug %}">
+        ← Обратно към каталога
+    </a>
+
+    <div class="section-heading">
+        <p class="eyebrow">{{ category.catalog.name }}</p>
+        <h1>{{ category.name }}</h1>
+        <p>Разгледайте нашите предложения.</p>
+    </div>
+
+    <div class="product-grid">
+        {% for product in category.product_set.all %}
+            <a class="product-card"
+               href="{% url 'public_product' slug=category.catalog.slug pk=product.pk %}">
+
+                {% with first_image=product.images.all|first %}
+                    {% if first_image %}
+                        <img src="{{ first_image.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="product-placeholder">Няма снимка</div>
+                    {% endif %}
+                {% endwith %}
+
+                <div class="card-content">
+                    <h3>{{ product.name }}</h3>
+                    {% if product.price %}
+                        <p class="product-price">{{ product.price }} €</p>
+                    {% endif %}
+                    <span class="category-link">Разгледай →</span>
+                </div>
+            </a>
+        {% empty %}
+            <p>Все още няма добавени продукти в тази категория.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

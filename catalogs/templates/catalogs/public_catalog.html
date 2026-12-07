@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ catalog.name }}{% endblock %}
+
+{% block content %}
+
+<section class="hero catalog-hero"
+    {% if catalog.banner %}
+        style="background-image: linear-gradient(rgba(38,59,56,.48), rgba(38,59,56,.48)), url('{{ catalog.banner.url }}');"
+    {% endif %}>
+    <div class="hero-content">
+        <p class="eyebrow">Добре дошли</p>
+        <h1>{{ catalog.name }}</h1>
+        {% if catalog.description %}
+            <p>{{ catalog.description }}</p>
+        {% else %}
+            <p>Разгледайте нашата колекция.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <p class="eyebrow">Открийте нашата колекция</p>
+        <h2>Категории</h2>
+    </div>
+
+    <div class="category-grid">
+        {% for category in catalog.category_set.all %}
+            <a class="category-card"
+               href="{% url 'public_category' slug=catalog.slug pk=category.pk %}">
+                <div class="category-card-content">
+                    <span class="category-number">
+                        {{ forloop.counter|stringformat:"02d" }}
+                    </span>
+                    <h3>{{ category.name }}</h3>
+                    <span class="category-link">Разгледай колекцията →</span>
+                </div>
+            </a>
+        {% empty %}
+            <p>Очаквайте скоро нашите категории.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

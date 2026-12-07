@@ -15,6 +15,12 @@ class Catalog(models.Model):
     def __str__(self):
         return self.name
 
+    banner = models.ImageField(
+        upload_to="catalog_banners/",
+        blank=True,
+        null=True
+    )
+
 
 class Category(models.Model):
     catalog = models.ForeignKey(

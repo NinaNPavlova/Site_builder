@@ -1,19 +1,37 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="bg">
 <head>
     <meta charset="UTF-8">
-    <title>Регистрация</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | My Catalog</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
-    <h1>Създай профил</h1>
+<body class="auth-page">
+
+<div class="form-container auth-card">
+    <span class="auth-eyebrow">MY CATALOG</span>
+    <h1>Създай своя профил</h1>
+    <p class="auth-description">
+        Направи първата стъпка към своя собствен онлайн каталог.
+    </p>
 
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
 
-        <button type="submit">Регистрация</button>
+        <button type="submit" class="button auth-submit">
+            Регистрация
+        </button>
     </form>
 
-    <p>Вече имаш профил? <a href="{% url 'login' %}">Вход</a></p>
+    <p class="auth-switch">
+        Вече имаш профил?
+        <a href="{% url 'login' %}">Влез тук</a>
+    </p>
+
+    <a href="{% url 'home' %}" class="auth-back">← Към началната страница</a>
+</div>
+
 </body>
 </html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Моите категории{% endblock %}
+
+{% block content %}
+<h1>Моите категории</h1>
+
+<a href="{% url 'catalogs:category_create' %}">Добави категория</a>
+
+{% for category in categories %}
+    <p>{{ category.name }}</p>
+{% empty %}
+    <p>Все още нямаш категории.</p>
+{% endfor %}
+
+<a href="{% url 'dashboard:home' %}">Назад към таблото</a>
+{% endblock %}

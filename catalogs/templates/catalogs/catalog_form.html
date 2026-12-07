@@ -1,19 +1,34 @@
-<!DOCTYPE html>
-<html lang="bg">
-<head>
-    <meta charset="UTF-8">
-    <title>Създай каталог</title>
-</head>
-<body>
-    <h1>Създай своя каталог</h1>
+{% extends "base.html" %}
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
+{% block title %}Създай каталог{% endblock %}
 
-        <button type="submit">Създай каталог</button>
-    </form>
+{% block content %}
+<section class="section">
+    <div class="form-container">
+        <p class="eyebrow">Твоето онлайн пространство</p>
+        <h1>Създай своя каталог</h1>
+        <p>Представи продуктите си по красив и подреден начин.</p>
 
-    <a href="{% url 'dashboard:home' %}">Назад към таблото</a>
-</body>
-</html>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="button">Създай каталога</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

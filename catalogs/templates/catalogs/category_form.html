@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Нова категория{% endblock %}
+
+{% block content %}
+<h1>Добави категория</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Запази категорията</button>
+</form>
+
+<a href="{% url 'catalogs:category_list' %}">Назад към категориите</a>
+{% endblock %}

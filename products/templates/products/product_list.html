@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}Моите продукти{% endblock %}
+
+{% block content %}
+<section class="container section product-management">
+
+    <div class="management-header">
+        <div>
+            <span class="eyebrow">МОЯТ КАТАЛОГ</span>
+            <h1>Моите продукти</h1>
+            <p>Управлявай продуктите в своя каталог.</p>
+        </div>
+
+        <a href="{% url 'products:product_create' %}" class="button">
+            + Добави продукт
+        </a>
+    </div>
+
+    <div class="management-list">
+        {% for product in products %}
+            <article class="management-product">
+
+                <div class="management-product-image">
+                    {% with first_image=product.images.all|first %}
+                        {% if first_image %}
+                            <img src="{{ first_image.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <span>Без снимка</span>
+                        {% endif %}
+                    {% endwith %}
+                </div>
+
+                <div class="management-product-info">
+                    <h2>{{ product.name }}</h2>
+                    <p class="management-category">
+                        {{ product.category.name }}
+                    </p>
+
+                    {% if product.price %}
+                        <p class="management-price">{{ product.price }} €</p>
+                    {% else %}
+                        <p class="management-no-price">Няма посочена цена</p>
+                    {% endif %}
+                </div>
+
+                <div class="management-actions">
+                    <a href="{% url 'products:product_update' product.pk %}"
+                       class="action-button edit-button">
+                        Редакция
+                    </a>
+
+                    <a href="{% url 'products:image_add' product.pk %}"
+                       class="action-button image-button">
+                        + Снимка
+                    </a>
+
+                    <a href="{% url 'products:product_delete' product.pk %}"
+                       class="action-button delete-button">
+                        Изтриване
+                    </a>
+                </div>
+
+            </article>
+        {% empty %}
+            <div class="management-empty">
+                <h2>Все още нямаш продукти</h2>
+                <p>Добави първия продукт към своя каталог.</p>
+                <a href="{% url 'products:product_create' %}" class="button">
+                    Добави продукт
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'dashboard:home' %}" class="back-link">
+        ← Назад към таблото
+    </a>
+
+</section>
+{% endblock %}

@@ -1,13 +1,140 @@
-<!DOCTYPE html>
-<html lang="bg">
-<head>
-    <meta charset="UTF-8">
-    <title>My Catalog</title>
-</head>
-<body>
-    <h1>Създай своя продуктов каталог</h1>
-    <p>Представи продуктите си на едно място.</p>
-    <a href="/accounts/register/">Регистрация</a>
-    <a href="/accounts/login/">Вход</a>
-</body>
-</html>
+
+{% extends "base.html" %}
+
+{% block title %}Създай свой онлайн каталог{% endblock %}
+
+{% block content %}
+
+<section class="landing-hero">
+    <div class="landing-inner">
+        <div class="landing-copy">
+            <span class="landing-label">ТВОЕТО ОНЛАЙН ПРОСТРАНСТВО</span>
+
+            <h1>Представи продуктите си по <em>красив начин.</em></h1>
+
+            <p>
+                Създай собствен онлайн каталог, подреди продуктите си
+                в категории и ги сподели с клиентите си.
+                Лесно, стилно и без излишна сложност.
+            </p>
+
+            <div class="landing-actions">
+                {% if user.is_authenticated %}
+                    {% if user.catalog %}
+                        <a class="button" href="{% url 'dashboard:home' %}">
+                            Моето табло →
+                        </a>
+                        <a class="landing-secondary" href="{% url 'public_catalog' slug=user.catalog.slug %}">
+                            Виж каталога
+                        </a>
+                    {% else %}
+                        <a class="button" href="{% url 'catalogs:create' %}">
+                            Създай своя каталог →
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a class="button" href="{% url 'register' %}">
+                        Създай безплатен каталог →
+                    </a>
+                    <a class="landing-secondary" href="{% url 'login' %}">
+                        Вече имаш профил? Вход
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="landing-note">
+                ✦ Лесно управление &nbsp; ✦ Красиво представяне &nbsp; ✦ Собствен адрес
+            </div>
+        </div>
+
+        <div class="landing-preview">
+            <div class="preview-top">
+                <span>MY CATALOG</span>
+                <span>YOUR ONLINE SPACE</span>
+            </div>
+
+            <div class="preview-image">
+                <div>
+                    <span>DISCOVER</span>
+                    <h2>Something<br>lovely.</h2>
+                </div>
+            </div>
+
+            <div class="preview-bottom">
+                <div>
+                    <span>01</span>
+                    <strong>Категории</strong>
+                </div>
+                <div>
+                    <span>02</span>
+                    <strong>Продукти</strong>
+                </div>
+                <div>
+                    <span>03</span>
+                    <strong>Твоят каталог</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="landing-features">
+    <div class="landing-section-heading">
+        <span class="landing-label">ВСИЧКО НЕОБХОДИМО</span>
+        <h2>Твоите продукти заслужават добро представяне.</h2>
+        <p>Създай подредено пространство, което клиентите ти ще разглеждат с удоволствие.</p>
+    </div>
+
+    <div class="feature-grid">
+        <article class="feature-card">
+            <span>01</span>
+            <div class="feature-symbol">✿</div>
+            <h3>Собствен каталог</h3>
+            <p>Избери име, адрес, описание и красива снимка за своята начална страница.</p>
+        </article>
+
+        <article class="feature-card">
+            <span>02</span>
+            <div class="feature-symbol">◇</div>
+            <h3>Подредени категории</h3>
+            <p>Организирай продуктите си така, че посетителите лесно да намират това, което търсят.</p>
+        </article>
+
+        <article class="feature-card">
+            <span>03</span>
+            <div class="feature-symbol">♡</div>
+            <h3>Красиви продуктови страници</h3>
+            <p>Добавяй снимки, описания и цени, за да представиш всеки продукт по най-добрия начин.</p>
+        </article>
+    </div>
+</section>
+
+<section class="landing-steps">
+    <div>
+        <span class="landing-label">САМО НЯКОЛКО СТЪПКИ</span>
+        <h2>Започни лесно.</h2>
+    </div>
+
+    <div class="steps-grid">
+        <div><strong>01</strong><h3>Регистрирай се</h3><p>Създай своя потребителски профил.</p></div>
+        <div><strong>02</strong><h3>Създай каталог</h3><p>Избери име, адрес и банер.</p></div>
+        <div><strong>03</strong><h3>Добави продукти</h3><p>Подреди категориите и представи продуктите си.</p></div>
+    </div>
+</section>
+
+<section class="landing-final">
+    <span class="landing-label">ТВОЯТ КАТАЛОГ ЗАПОЧВА ТУК</span>
+    <h2>Готов ли си да покажеш това, което създаваш?</h2>
+
+    {% if user.is_authenticated %}
+        {% if user.catalog %}
+            <a class="button" href="{% url 'dashboard:home' %}">Към моето табло →</a>
+        {% else %}
+            <a class="button" href="{% url 'catalogs:create' %}">Създай каталог →</a>
+        {% endif %}
+    {% else %}
+        <a class="button" href="{% url 'register' %}">Започни сега →</a>
+    {% endif %}
+</section>
+
+{% endblock %}

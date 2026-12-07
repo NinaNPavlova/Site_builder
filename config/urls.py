@@ -14,14 +14,47 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib.auth.views import LogoutView
+
+from catalogs.views import (
+    PublicCatalogView,
+    PublicCategoryDetailView,
+    PublicProductDetailView,
+)
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
     path("", include("core.urls")),
     path("accounts/", include("accounts.urls")),
     path("accounts/", include("django.contrib.auth.urls")),
     path("dashboard/", include("dashboard.urls")),
     path("catalogs/", include("catalogs.urls")),
+    path("products/", include("products.urls")),
+
+    path(
+        "<slug:slug>/category/<int:pk>/",
+        PublicCategoryDetailView.as_view(),
+        name="public_category",
+    ),
+    path(
+        "<slug:slug>/product/<int:pk>/",
+        PublicProductDetailView.as_view(),
+        name="public_product",
+    ),
+    path(
+        "<slug:slug>/",
+        PublicCatalogView.as_view(),
+        name="public_catalog",
+    ),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT,
+    )

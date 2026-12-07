@@ -48,3 +48,28 @@ class ProductImage(models.Model):
 
     def __str__(self):
         return self.product.name
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        if self.product_id:
+            images = ProductImage.objects.filter(
+                product_id=self.product_id
+            )
+            if self.pk:
+                images = images.exclude(pk=self.pk)
+
+            if images.count() >= 2:
+                raise ValidationError(
+                    "Могат да бъдат качени до 2 снимки!"
+                )
+
+
+def clean(self):
+    from django.core.exceptions import ValidationError
+
+    if self.category_id and self.catalog_id:
+        if self.category.catalog_id != self.catalog_id:
+            raise ValidationError(
+                "Категорията трябва да принадлежи към същия каталог."
+            )

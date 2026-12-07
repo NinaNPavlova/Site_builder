@@ -1,25 +1,47 @@
-<!DOCTYPE html>
-<html lang="bg">
-<head>
-    <meta charset="UTF-8">
-    <title>Моето табло</title>
-</head>
-<body>
+
+{% extends "base.html" %}
+
+{% block title %}Моето табло{% endblock %}
+
+{% block content %}
+<section class="section dashboard-section">
+    <p class="eyebrow">Лично пространство</p>
     <h1>Моето табло</h1>
+    <p>Управлявай своя каталог и представянето на продуктите си.</p>
 
-    <p>Добре дошъл, {{ request.user.username }}!</p>
+    {% if user.catalog %}
+        <div class="dashboard-welcome">
+            <div>
+                <p class="eyebrow">Твоят каталог</p>
+                <h2>{{ user.catalog.name }}</h2>
+                <p>{{ user.catalog.description|default:"Добави описание към своя каталог." }}</p>
+            </div>
+            <a class="button" href="{% url 'public_catalog' slug=user.catalog.slug %}" target="_blank">
+                Виж каталога →
+            </a>
+        </div>
 
-    <h2>Моят каталог</h2>
+        <div class="dashboard-grid">
+            <a class="dashboard-card" href="{% url 'catalogs:category_list' %}">
+                <span class="dashboard-icon">✿</span>
+                <h3>Категории</h3>
+                <p>Създавай и управлявай категориите.</p>
+                <span class="category-link">Управление →</span>
+            </a>
 
-    <p>Тук ще управляваш своя продуктов каталог.</p>
-    {% if request.user.catalog %}
-    <p>Твоят каталог: {{ request.user.catalog.name }}</p>
-    <a href="/{{ request.user.catalog.slug }}/">Виж каталога</a>
-{% else %}
-    <a href="{% url 'catalogs:create' %}">Създай каталог</a>
-{% endif %}
-
-    <a href="/">Начало</a>
-    <a href="{% url 'logout' %}">Изход</a>
-</body>
-</html>
+            <a class="dashboard-card" href="{% url 'products:product_list' %}">
+                <span class="dashboard-icon">◇</span>
+                <h3>Продукти</h3>
+                <p>Добавяй снимки, описания и цени.</p>
+                <span class="category-link">Управление →</span>
+            </a>
+        </div>
+    {% else %}
+        <div class="dashboard-welcome">
+            <h2>Все още нямаш каталог</h2>
+            <p>Създай своя първи каталог и започни да представяш продуктите си.</p>
+            <a class="button" href="{% url 'catalogs:create' %}">Създай каталог</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

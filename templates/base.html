@@ -1,0 +1,87 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Catalog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+{% if catalog %}
+    {% with current_catalog=catalog %}
+        <header class="site-header">
+            <a class="brand" href="{% url 'public_catalog' slug=current_catalog.slug %}">
+                {{ current_catalog.name }}
+                <small>Твоята колекция</small>
+            </a>
+            <nav class="nav">
+                <a href="{% url 'public_catalog' slug=current_catalog.slug %}">Начало</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'dashboard:home' %}">Моето табло</a>
+                {% endif %}
+            </nav>
+        </header>
+    {% endwith %}
+{% elif category %}
+    <header class="site-header">
+        <a class="brand" href="{% url 'public_catalog' slug=category.catalog.slug %}">
+            {{ category.catalog.name }}
+            <small>Твоята колекция</small>
+        </a>
+        <nav class="nav">
+            <a href="{% url 'public_catalog' slug=category.catalog.slug %}">Начало</a>
+        </nav>
+    </header>
+{% elif product %}
+    <header class="site-header">
+        <a class="brand" href="{% url 'public_catalog' slug=product.catalog.slug %}">
+            {{ product.catalog.name }}
+            <small>Твоята колекция</small>
+        </a>
+        <nav class="nav">
+            <a href="{% url 'public_catalog' slug=product.catalog.slug %}">Начало</a>
+            <a href="{% url 'public_category' slug=product.catalog.slug pk=product.category.pk %}">Категория</a>
+        </nav>
+    </header>
+{% else %}
+    <header class="site-header">
+        <a class="brand" href="/">My Catalog<small>Твоето онлайн пространство</small></a>
+        <nav class="nav">
+            <a href="/">Начало</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard:home' %}">Моето табло</a>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                    <button type="submit" class="logout-button">Изход</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Вход</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+{% endif %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    {% if catalog %}
+        <strong>{{ catalog.name }}</strong>
+    {% elif category %}
+        <strong>{{ category.catalog.name }}</strong>
+    {% elif product %}
+        <strong>{{ product.catalog.name }}</strong>
+    {% else %}
+        <strong>My Catalog</strong>
+    {% endif %}
+    <p>Красиво представяне на твоите продукти.</p>
+</footer>
+
+</body>
+</html>

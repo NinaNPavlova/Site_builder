@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {% if form.instance.pk %}Редакция на продукт{% else %}Добавяне на продукт{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="container section product-form-section">
+
+    <div class="product-form-card">
+        <span class="eyebrow">МОЯТ КАТАЛОГ</span>
+
+        <h1>
+            {% if form.instance.pk %}
+                Редакция на продукт
+            {% else %}
+                Добави нов продукт
+            {% endif %}
+        </h1>
+
+        <p class="product-form-intro">
+            Попълни информацията за продукта, която ще виждат посетителите на каталога.
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="product-form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <span class="error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="product-form-actions">
+                <button type="submit" class="button">
+                    Запази продукта
+                </button>
+
+                <a href="{% url 'products:product_list' %}" class="cancel-button">
+                    Отказ
+                </a>
+            </div>
+        </form>
+    </div>
+
+</section>
+{% endblock %}
